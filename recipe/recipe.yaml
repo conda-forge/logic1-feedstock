@@ -32,6 +32,7 @@ requirements:
         - cython >=3.1.0
   host:
     - cython >=3.1.0
+    - gmp
     - gmpy2
     - pip
     - python 3.14.* *_cp314
