@@ -1,7 +1,5 @@
 context:
   version: "0.4.0"
-  python_min: "3.14"
-  python_max: "3.14"
 
 package:
   name: logic1
@@ -13,7 +11,7 @@ source:
 
 build:
   number: 0
-  skip: win
+  skip: win or match(python, "<3.14")
   script:
     env:
       SETUPTOOLS_SCM_PRETEND_VERSION: ${{ version }}
@@ -35,14 +33,15 @@ requirements:
     - gmp
     - gmpy2
     - pip
-    - python 3.14.* *_cp314
+    - python
+    - sage
     - setuptools
     - setuptools_scm
   run:
     - gmpy2
     - more-itertools
     - pyeda
-    - python 3.14.* *_cp314
+    - python
     - python-flint
     - sage
     - typing-extensions
